@@ -1,0 +1,28 @@
+create database companydb;
+use companydb;
+create table employees(
+	employee_id int primary key auto_increment,
+	first_name varchar(50),
+	last_name varchar(50)
+);
+
+alter table employees
+add column hire_date date;
+alter table employees
+add column salary int;
+
+insert into employees (first_name, last_name, hire_date, salary)
+values ('hung', 'nguyen', '2006-12-26', 100000), ('david', 'the', '2007-08-20', 1000000), ('duc', 'nguyen', '2008-11-07', 2000000);
+
+update employees
+set salary = 4800,
+where employee_id = 2;
+update employees
+set hire_date = '2021-08-01'
+where first_name = 'david';
+
+delete from employees
+where employee_id = 1;
+
+delelte from employees
+where salary < 5000;
